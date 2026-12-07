@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>微光典藏展厅 · 3D 透明藏品柜展览系统</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="gallery-canvas" aria-label="3D 典藏展厅交互画布"></canvas>
+
+      <header class="top-bar">
+        <div class="brand-lockup">
+          <span class="brand-mark" aria-hidden="true"></span>
+          <span class="brand-title">微光典藏展厅</span>
+        </div>
+
+        <nav class="top-controls" aria-label="展厅视角与展柜控制">
+          <div class="segmented-group" role="group" aria-label="视角模式">
+            <button type="button" class="seg-btn is-active" id="btn-mode-inspect">藏品柜 360°</button>
+            <button type="button" class="seg-btn" id="btn-mode-hall">展厅全景</button>
+          </div>
+
+          <div class="segmented-group" role="group" aria-label="展柜状态">
+            <button type="button" class="seg-btn is-active" id="btn-toggle-glass" aria-pressed="true">
+              透明玻璃柜
+            </button>
+            <button type="button" class="seg-btn" id="btn-toggle-rotate" aria-pressed="false">
+              自动缓缓旋转
+            </button>
+          </div>
+
+          <button type="button" class="action-btn" id="btn-reset-view">重置视角</button>
+          <button type="button" class="primary-btn" id="btn-add-guide">扩展示例</button>
+        </nav>
+      </header>
+
+      <aside class="plaque-panel" aria-live="polite">
+        <h1 class="exhibit-title" id="exhibit-title">皮卡丘 · 旅途动画原型</h1>
+        <p class="exhibit-meta" id="exhibit-meta">
+          宝可梦 旅途 / OLM 设定基准 · 多尺度短绒毛法线 · 01 号主展柜
+        </p>
+        <p class="exhibit-desc" id="exhibit-desc">
+          严格参照《宝可梦 旅途》官方立绘与 OLM 三视图设定稿比例建模。模型完整置于透明钢化玻璃典藏柜内，支持 360° 自由旋转与近距缩放检视绒毛质感与背面双棕条纹。
+        </p>
+        <p class="control-hint" id="control-hint">
+          左键拖拽 360° 旋转模型 · 滚轮缩放检视细节 · 点击厅内任意玻璃展柜可切换藏品位
+        </p>
+      </aside>
+
+      <section class="vitrine-dock" aria-label="展厅藏品柜导航">
+        <div class="vitrine-track" id="vitrine-track"></div>
+      </section>
+
+      <div class="loading-curtain" id="loading-curtain">
+        <div class="loading-box">
+          <div class="loading-spinner" aria-hidden="true"></div>
+          <p class="loading-label" id="loading-label">正在布展透明典藏柜与皮卡丘模型…</p>
+        </div>
+      </div>
+
+      <dialog class="guide-dialog" id="guide-dialog" aria-labelledby="guide-dialog-title">
+        <div class="guide-dialog-head">
+          <h2 id="guide-dialog-title">向展厅新增待展藏品</h2>
+          <button type="button" class="close-btn" id="btn-close-guide" aria-label="关闭弹窗">关闭</button>
+        </div>
+        <div class="guide-dialog-body">
+          <p>
+            当前大厅已预置 <strong>02–07 号透明收藏玻璃展柜</strong> 与轨道照明，后续新增其他模型只需两步：
+          </p>
+          <ol class="guide-steps">
+            <li>将新模型的 <code>.glb</code> 文件放入项目目录 <code>public/models/</code> 下。</li>
+            <li>
+              打开 <code>src/data/exhibits.js</code>，把对应展柜位（或新增坐标条目）的
+              <code>status</code> 设为 <code>'active'</code>，并填上 <code>modelUrl: '/models/你的模型.glb'</code>。
+            </li>
+          </ol>
+          <p>展厅会自动将模型居中缩放至对应玻璃收藏盒内并配置 360° 旋转检视视角。</p>
+        </div>
+      </dialog>
+    </div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
